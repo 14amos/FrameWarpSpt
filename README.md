@@ -1,10 +1,10 @@
-﻿# Frame Warp for SPT (FrameWarpSpt 0.7.0, test build)
+﻿<p align="center"><b>Built with Claude (Anthropic) and Codex (OpenAI)</b></p>
+
+# Frame Warp for SPT (FrameWarpSpt 0.7.0, test build)
 
 ![A tester's message: "Before I crash for the night, I think Framewarp is genuinely a game changer. Like, release yesterday kinda game changer"](release/docs/tester-quote.png)
 
 So here it is. It's still a bit buggy.
-
-Built with Claude (Anthropic) and Codex (OpenAI).
 
 Frame Warp for offline SPT Tarkov. It re-aims what you see to where your mouse is right now, so turning the camera feels quicker and looks smoother.
 
