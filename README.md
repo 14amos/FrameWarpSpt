@@ -4,6 +4,8 @@
 
 So here it is. It's still a bit buggy.
 
+Built with Claude (Anthropic) and Codex (OpenAI).
+
 Frame Warp for offline SPT Tarkov. It re-aims what you see to where your mouse is right now, so turning the camera feels quicker and looks smoother.
 
 **This is an early test build.** It has been run on three PCs: mostly on an RTX 5080 (SPT 4.1.6, Tarkov 0.16.9.5, DLSS on, borderless 4K), by one tester on an RTX 3080 at 1440p, and on one GTX PC with the built-in warp. Expect rough edges. Please report what you see.
