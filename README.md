@@ -108,7 +108,7 @@ These are the settings you see in the F12 menu without ticking "Advanced setting
 | Readout / Details | On | Adds a second line: video memory in use on your graphics card (all programs together) out of its size, and the slowest frame of the last few seconds. "FULL" means the card is nearly out of video memory: expect stutter, and lower the texture quality. |
 | Readout / Position | TopCentre | Where the line sits: TopCentre, TopRight or BottomCentre. |
 | Laser / Keep laser steady | On | Holds your laser beam and dot still with the gun, so the beam does not trail behind on extra frames. |
-| Laser / Laser follows gun | Off | Places your laser beam after the camera's look-ahead turn, so it stays on the laser on your gun while you turn. May draw the beam twice with some laser mods. |
+| Laser / Laser follows gun | On | Places your laser beam after the camera's look-ahead turn, so it stays on the laser on your gun while you turn. May draw the beam twice with some laser mods. |
 | Laser / Laser on top | On | Draws your own laser beam and dot on top of the finished picture, so they stay with the gun on every extra frame. Works only if Laser on top (test) is on as well. |
 | Laser / Laser on top (test) | Off | The second switch that Laser on top needs. Tried in raids on the test PC; still off by default. |
 | Laser / Laser follows screen effects | On | Works with Laser on top. The laser blurs when you are hit, fades in a flashbang's flash and when you die, and loses its colour when the picture turns grey. It does not follow blood on the screen or double vision. |
