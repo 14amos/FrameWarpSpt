@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build proof only: compiles WeaponMask.cs on its own against the lab's assemblies. The shipped plugin
+       compiles the same file through plugin\FrameWarpSpt.csproj. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>FrameWarpSpt.MaskBuildCheck</AssemblyName>
+    <RootNamespace>FrameWarpSpt</RootNamespace>
+    <DebugType>none</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <SPTPath Condition="'$(SPTPath)' == ''">C:\SPT</SPTPath>
+    <M>$(SPTPath)\EscapeFromTarkov_Data\Managed</M>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(SPTPath)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(M)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(M)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(M)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Comfort"><HintPath>$(M)\Comfort.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

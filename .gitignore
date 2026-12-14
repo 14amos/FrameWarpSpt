@@ -1,0 +1,11 @@
+bin/
+obj/
+out/
+*.pdb
+*.obj
+*.exp
+*.lib
+*.log
+nvngx_*.dll
+release/out/
+release/setup/download/

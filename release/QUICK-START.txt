@@ -1,0 +1,197 @@
+FRAME WARP FOR SPT (0.7.0 test build)
+
+  Do steps 1 to 3 BEFORE you start the game with the mod.
+  If you skip step 3, the mod uses its own built-in warp, which works but
+  is less tested than NVIDIA's.
+
+What it does
+  Makes turning the camera feel smoother and more responsive. It re-aims
+  the picture to where your mouse is right now. Two modes (F12 > Frame Warp
+  > Mode):
+    Single warp   re-aims each game frame once. Same fps as before, fewest
+                  visual errors. Use this one with NVIDIA Smooth Motion,
+                  Lossless Scaling, or any other frame generation method.
+    Extra frames  shows extra re-aimed pictures between the game's own
+                  frames. Smoothest, most of all at 30 to 90 fps. Costs
+                  some real fps. Lowest delay. This is the default.
+
+  Offline SPT only. Never use it on live Tarkov.
+
+  Best on an NVIDIA RTX graphics card (with the NVIDIA file, step 3).
+  GTX, AMD and Intel cards use the mod's own built-in warp, which needs no
+  NVIDIA file. It has run in raids on the test PC and on one GTX PC, but
+  never on a real AMD or Intel card.
+
+
+INSTALL (5 minutes)
+
+  1. Close Tarkov.
+  2. Unzip this whole package into your SPT folder
+     (the folder that has EscapeFromTarkov.exe in it).
+     Say yes if Windows asks to merge folders.
+     (Only the BepInEx folder is needed to play. The setup folder is the
+     helper for step 3; you can delete it and this file afterwards.)
+  3. Get the NVIDIA file  nvngx_latewarp.dll  (see GETTING THE NVIDIA FILE
+     below) and put a copy in BOTH of these folders inside your SPT folder:
+       EscapeFromTarkov_Data\Plugins\x86_64
+       BepInEx\plugins\FrameWarpSpt
+  4. Start SPT and go into a raid.
+  5. Move your mouse around normally. The first time it learns how your
+     mouse turns the camera. This can take up to a minute, once.
+     Wait about 15 seconds after you spawn before judging it.
+  6. Top of the screen should now say "Frame Warp ON".
+
+
+GETTING THE NVIDIA FILE
+
+  The file comes from the free Steam game THE FINALS. It is not in this zip,
+  because NVIDIA has not given anyone the right to hand it out. Do not
+  share it. Each person gets their own copy.
+
+  Easiest: double-click  setup\get-framewarp-runtime.cmd  (after unzipping
+  into your SPT folder). It does all of this for you, and it also shows the
+  Steam QR code described in step c below. Its Steam download part
+  has not been tested for real yet; if it fails, use the steps below.
+
+  If THE FINALS is already installed on your PC:
+    In Steam, right-click THE FINALS > Manage > Browse local files, then go to
+      Engine\Plugins\Runtime\Nvidia\StreamlineCore\Binaries\ThirdParty\Win64
+    and COPY (do not move)  nvngx_latewarp.dll  from there.
+
+  If it is not installed (this downloads the one file, under 1 MB, not the game):
+    a. On THE FINALS' Steam page press Play Game once so it is in your
+       library. You can cancel the install.
+    b. Open PowerShell and run these three lines, one at a time:
+
+         winget install SteamRE.DepotDownloader
+
+         Set-Content $env:USERPROFILE\fw-list.txt 'regex:(?i)(^|/)nvngx_latewarp\.dll$' -Encoding ASCII
+
+         DepotDownloader -app 2073850 -qr -filelist $env:USERPROFILE\fw-list.txt -dir $env:USERPROFILE\fw-finals
+
+       If the third line says DepotDownloader is not recognised, close
+       PowerShell, open it again and run the third line again.
+    c. A QR code appears. Scan it with the Steam app on your phone and approve.
+       The QR code is Steam's own sign-in, shown by DepotDownloader (an
+       open-source Steam download tool by SteamRE, on GitHub). It does not
+       come from this mod. Your phone shows a normal "sign in to Steam?"
+       request. The mod and its author never see your Steam name, password
+       or sign-in; it is used for this one download and not saved.
+    d. The file is now somewhere inside the folder  fw-finals  in your user
+       folder (type %USERPROFILE% in the Explorer address bar). Search that folder for
+       nvngx_latewarp.dll.
+
+  Check it is the real thing: right-click the file > Properties >
+  Digital Signatures. It must say NVIDIA Corporation.
+
+
+KEYS
+
+  F10   turn Frame Warp on / off
+  F12   settings (look for the Frame Warp section)
+  F8    save a few pictures for a bug report
+  F7    split-screen demo: left half without it, right half with it
+  F9    direction check (bug reports only)
+
+
+IF SOMETHING LOOKS WRONG
+
+  First press F10 to turn Frame Warp off. If the problem is still there,
+  it comes from the game (DLSS upscaling itself can cause shimmer around
+  the gun and shadows that bend at doorways), not from this mod.
+
+  Yellow line says nvngx_latewarp.dll is missing
+      Warp engine is set to Nvidia and step 3 is not done, or the file is
+      in only one of the two folders. Close the game and do step 3.
+
+  Picture goes dark, or a faint second gun appears
+      Press F10 twice (off, then on).
+
+  Stays idle in the first raid
+      Keep moving the mouse. If you changed sensitivity it learns again once.
+
+  Laser beam lags behind the gun
+      F12 > Laser > turn on Laser on top (test). Off by default.
+
+  Game feels slower with it on
+      Extra frames cost some real fps (about 10 to 15 out of 100 on the
+      test PC). In F12 > Extra frames, set Target fps to your monitor's
+      refresh rate or lower, or set Frame Warp > Mode back to Single warp.
+
+  Nothing happens in the hideout overview
+      Normal. It runs in raids, and in the hideout while you walk around
+      in first person.
+
+
+KNOWN LIMITS IN THIS BUILD
+
+  - Weapon flashlights: the bright spot can slide while you turn.
+    F12 > Advanced: Screen effects > Steady flashlight (experimental)
+    fixes the sliding; off by default. With it on, a slight flicker in
+    the lit area can remain while you turn, more at low fps.
+  - Night vision: the warp keeps running and the dark goggle rim is drawn
+    afterwards so it stays still; the grain moves with the picture. Where
+    the rim cannot be drawn that way (some thermal goggles), the warp
+    pauses while the goggles are on. Low health and flashbang effects:
+    the movement warp (on by default) pauses while they show.
+  - The laser drawn on top does not hide behind bushes and does not follow
+    blood on the screen or double vision.
+  - Screen edges stretch a little on big turns. Brief drop-outs can happen
+    on state changes.
+  - Free look is warped; right at the end of the head turn it is not re-aimed. Magnified scopes can be set to no warp.
+  - Tested in raids on two PCs so far (RTX 5080 and RTX 3080).
+
+
+EXPERIMENTS IN 0.7.0 (ALL OFF BY DEFAULT)
+
+  The main 0.7.0 changes (Extra frames as the default, free look, the
+  readout's second line) have been played in raids. The switches below are
+  experiments on top of that and have had little or no use in a raid.
+  Most are not listed in the F12 menu: set them in
+  BepInEx\config\local.framewarp.spt.cfg (section > setting):
+    Advanced: Movement > Quick stop
+        extra frames stop at once when you stop or switch A/D (less buzz)
+    Advanced: Movement > Movement without guessing  (*)
+        extra frames glide to where the game already knows you will be,
+        never past it: no doubling or overshoot when strafing and stopping.
+        Only smoother, not quicker. Turning is unaffected. While on, Strength,
+        Max time ahead, Quick stop, Longer reach and Movement follows input
+        delay do not apply to movement.
+    Advanced: Low fps > Longer movement reach at low fps
+        at low fps the extra frames keep moving with you as long as they turn
+    Advanced: Prediction > Self-tuning look-ahead
+        lowers the look-ahead guess by itself when it keeps going too far
+    Advanced: Gun mask > Gun outline margin (pixels)  (0 to 4)
+        stops the thin line at the gun's edge sliding; costs a little fps
+    Advanced: Performance > four switches  (*)
+        experimental savings, not yet measured
+    Advanced: Testing > Cost log, Show unfilled areas  (*)
+        for testing only
+  (*) needs a new FwNative.dll; an older one ignores it (for Movement
+      without guessing the log says so and movement works as
+      before).
+
+
+REPORTING A PROBLEM
+
+  Send ONE file, in the folder  BepInEx\FrameWarpSpt  of your SPT folder:
+  - After a crash or freeze: start the game again. The mod writes
+    FrameWarp-crash-report-(time).txt  by itself. Send that.
+  - Anything else: F12 > Testing > tick "Make bug report now", then
+    send  FrameWarp-report.txt.
+  - If it is something you can see: also press F8 in the raid while it
+    is happening and send the newest  burst-(time)  folder from there.
+
+  Say what you were doing and which Mode you used. The report already
+  has your logs, settings, plugin list and graphics card in it.
+
+
+UNINSTALL
+
+  Delete the folders  BepInEx\plugins\FrameWarpSpt  and  BepInEx\FrameWarpSpt
+  from your SPT folder, the nvngx_latewarp.dll you copied into
+  EscapeFromTarkov_Data\Plugins\x86_64, and BepInEx\config\local.framewarp.spt.cfg.
+
+
+The full guide (every setting, expected fps, known limits) is on the mod's
+download page. Every setting has a description in the F12 menu.
